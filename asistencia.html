@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asistencia | Registro Docente</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor barra-superior">
+      <div class="marca">
+        <h1>Registro Docente</h1>
+        <p>Gestión de asistencias y calificaciones de curso</p>
+      </div>
+      <button type="button" id="btn-menu" class="btn-menu" aria-expanded="false" aria-controls="menu-principal">
+        ☰ Menú
+      </button>
+      <nav id="menu-principal" class="navegacion" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Panel</a></li>
+          <li><a href="asistencia.html" class="activo">Asistencia</a></li>
+          <li><a href="evaluaciones.html">Evaluaciones</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor contenido-principal">
+    <section class="tarjeta" aria-labelledby="titulo-asistencia">
+      <div class="cabecera-seccion">
+        <div class="control-fecha">
+          <label for="selector-curso">Curso:</label>
+          <select id="selector-curso"></select>
+        </div>
+        <div class="control-fecha">
+          <label for="fecha-asistencia">Fecha de clase:</label>
+          <input type="date" id="fecha-asistencia">
+        </div>
+        <div>
+          <h2 id="titulo-asistencia">Planilla de Asistencia</h2>
+          <p class="texto-suave">Selecciona la fecha, marca el estado de cada estudiante y guarda el registro.</p>
+        </div>
+        <div class="control-fecha">
+          <label for="fecha-asistencia">Fecha de clase:</label>
+          <input type="date" id="fecha-asistencia">
+        </div>
+      </div>
+
+      <div class="barra-contadores" aria-live="polite">
+        <span class="badge badge-p">Presentes: <strong id="cont-presentes">0</strong></span>
+        <span class="badge badge-a">Ausentes: <strong id="cont-ausentes">0</strong></span>
+        <span class="badge badge-t">Tarde: <strong id="cont-tarde">0</strong></span>
+        <span class="badge badge-j">Justificadas: <strong id="cont-justificadas">0</strong></span>
+      </div>
+
+      <div class="acciones-lote">
+        <button type="button" id="btn-todos-presentes" class="btn btn-suave">Marcar todos Presentes</button>
+        <button type="button" id="btn-guardar-asistencia" class="btn btn-primario">Guardar asistencia</button>
+      </div>
+
+      <p id="estado-asistencia" class="mensaje-exito" role="status" aria-live="polite"></p>
+
+      <div class="tabla-responsive">
+        <table class="tabla-datos">
+          <thead>
+            <tr>
+              <th>Estudiante</th>
+              <th>Estado</th>
+              <th>Observación</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-asistencia">
+            <!-- Generado dinámicamente por app.js -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Herramienta docente de aula · Asistencia y Evaluación</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

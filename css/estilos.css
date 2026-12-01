@@ -1,0 +1,393 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --primario: #1e3a5f;
+  --primario-oscuro: #152943;
+  --acento: #0f766e;
+  --fondo: #f3f6fa;
+  --blanco: #ffffff;
+  --texto: #1e293b;
+  --suave: #475569;
+  --borde: #cbd5e1;
+  --error: #b91c1c;
+  --exito: #0f766e;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--fondo);
+  color: var(--texto);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Encabezado y navegación */
+.encabezado {
+  background-color: var(--primario);
+  color: var(--blanco);
+  padding: 1rem 0;
+}
+
+.barra-superior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.marca h1 {
+  font-size: 1.35rem;
+}
+
+.marca p {
+  font-size: 0.88rem;
+  opacity: 0.9;
+}
+
+.btn-menu {
+  display: none;
+  background: transparent;
+  color: var(--blanco);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 6px;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.navegacion ul {
+  list-style: none;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.navegacion a {
+  display: inline-block;
+  color: var(--blanco);
+  text-decoration: none;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.navegacion a:hover,
+.navegacion a.activo {
+  background-color: var(--acento);
+}
+
+/* Contenido */
+.contenido-principal {
+  flex: 1;
+  padding-top: 1.75rem;
+  padding-bottom: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.tarjeta,
+.panel-resumen {
+  background-color: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 1.4rem;
+}
+
+.cabecera-seccion {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.texto-suave {
+  color: var(--suave);
+  font-size: 0.92rem;
+  margin-top: 0.25rem;
+}
+
+.acciones-rapidas,
+.acciones-lote {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.58rem 1.05rem;
+  border-radius: 7px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primario {
+  background-color: var(--primario);
+  color: var(--blanco);
+}
+
+.btn-primario:hover {
+  background-color: var(--acento);
+}
+
+.btn-secundario {
+  background-color: var(--blanco);
+  color: var(--primario);
+  border: 1.5px solid var(--primario);
+}
+
+.btn-suave {
+  background-color: #e2e8f0;
+  color: var(--texto);
+}
+
+.btn-suave:hover {
+  background-color: #cbd5e1;
+}
+
+/* Métricas del panel */
+.grilla-metricas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.metrica {
+  background-color: #f8fafc;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.etiqueta-metrica {
+  font-size: 0.85rem;
+  color: var(--suave);
+  font-weight: 600;
+}
+
+.valor-metrica {
+  font-size: 1.65rem;
+  color: var(--primario);
+}
+
+.grilla-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+/* Formularios */
+.formulario-compacto {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.formulario-inline {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+  min-width: 220px;
+}
+
+.control-fecha {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="number"],
+select {
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
+input.invalido {
+  border-color: var(--error);
+  background-color: #fef2f2;
+}
+
+.error-texto {
+  color: var(--error);
+  font-size: 0.82rem;
+  min-height: 1rem;
+}
+
+.mensaje-exito {
+  margin-top: 0.75rem;
+  color: var(--exito);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.lista-acciones {
+  padding-left: 1.15rem;
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.lista-acciones a {
+  color: var(--acento);
+  font-weight: 600;
+  text-decoration: none;
+  margin-left: 0.25rem;
+}
+
+.pie-tarjeta {
+  margin-top: 1.1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* Contadores de asistencia */
+.barra-contadores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 0.85rem;
+}
+
+.badge {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.badge-p {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.badge-a {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.badge-t {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.badge-j {
+  background-color: #e0f2fe;
+  color: #075985;
+}
+
+/* Tablas */
+.tabla-responsive {
+  overflow-x: auto;
+  margin-top: 1rem;
+}
+
+.tabla-datos {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+}
+
+.tabla-datos th,
+.tabla-datos td {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.tabla-datos th {
+  background-color: #f8fafc;
+  color: var(--primario);
+  font-size: 0.88rem;
+}
+
+.input-nota {
+  width: 78px;
+}
+
+.estado-aprobado {
+  color: #166534;
+  font-weight: 700;
+}
+
+.estado-desaprobado {
+  color: #991b1b;
+  font-weight: 700;
+}
+
+.estado-pendiente {
+  color: var(--suave);
+  font-weight: 600;
+}
+
+.pie {
+  background-color: var(--primario);
+  color: var(--blanco);
+  text-align: center;
+  padding: 1rem 0;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 680px) {
+  .btn-menu {
+    display: inline-block;
+  }
+
+  .navegacion {
+    display: none;
+    width: 100%;
+  }
+
+  .navegacion.abierto {
+    display: block;
+  }
+
+  .navegacion ul {
+    flex-direction: column;
+  }
+}
+

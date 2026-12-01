@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evaluaciones | Registro Docente</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor barra-superior">
+      <div class="marca">
+        <h1>Registro Docente</h1>
+        <p>Gestión de asistencias y calificaciones de curso</p>
+      </div>
+      <button type="button" id="btn-menu" class="btn-menu" aria-expanded="false" aria-controls="menu-principal">
+        ☰ Menú
+      </button>
+      <nav id="menu-principal" class="navegacion" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Panel</a></li>
+          <li><a href="asistencia.html">Asistencia</a></li>
+          <li><a href="evaluaciones.html" class="activo">Evaluaciones</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor contenido-principal">
+    <section class="tarjeta" aria-labelledby="titulo-nueva-eval">
+      <h2 id="titulo-nueva-eval">Crear nueva instancia de evaluación</h2>
+      <p class="texto-suave">Agrega una columna de evaluación (escala del 1 al 10) para calcular los promedios del curso.</p>
+
+      <form id="form-nueva-evaluacion" class="formulario-inline" novalidate>
+        <div class="campo">
+          <label for="titulo-evaluacion">Nombre de la evaluación *</label>
+          <input type="text" id="titulo-evaluacion" placeholder="Ej.: TP 2 - CSS Flexbox" required>
+          <small class="error-texto" id="error-evaluacion"></small>
+        </div>
+        <button type="submit" class="btn btn-primario">Agregar evaluación</button>
+      </form>
+      <p id="estado-evaluacion" class="mensaje-exito" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="titulo-planilla-notas">
+      <div class="cabecera-seccion">
+        <div class="control-fecha">
+          <label for="selector-curso">Curso:</label>
+          <select id="selector-curso"></select>
+        </div>
+        <div>
+          <h2 id="titulo-planilla-notas">Planilla de Calificaciones y Promedios</h2>
+          <p class="texto-suave">Ingresa notas entre 1 y 10 (deja vacío si aún no fue evaluado). Aprueba con promedio igual o mayor a 6.</p>
+        </div>
+        <button type="button" id="btn-guardar-notas" class="btn btn-primario">Guardar notas</button>
+      </div>
+
+      <div class="tabla-responsive">
+        <table class="tabla-datos">
+          <thead id="cabecera-notas">
+            <!-- Generado dinámicamente por app.js -->
+          </thead>
+          <tbody id="cuerpo-notas">
+            <!-- Generado dinámicamente por app.js -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Herramienta docente de aula · Asistencia y Evaluación</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

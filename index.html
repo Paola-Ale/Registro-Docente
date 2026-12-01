@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Docente | Asistencia y Evaluaciones</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor barra-superior">
+      <div class="marca">
+        <h1>Registro Docente</h1>
+        <p>Gestión de asistencias y calificaciones por curso</p>
+      </div>
+      <button type="button" id="btn-menu" class="btn-menu" aria-expanded="false" aria-controls="menu-principal">
+        ☰ Menú
+      </button>
+      <nav id="menu-principal" class="navegacion" aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html" class="activo">Panel</a></li>
+          <li><a href="asistencia.html">Asistencia</a></li>
+          <li><a href="evaluaciones.html">Evaluaciones</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor contenido-principal">
+    <section class="panel-resumen" aria-labelledby="titulo-resumen">
+      <div class="cabecera-seccion">
+        <div>
+          <h2 id="titulo-resumen">Estado del curso activo</h2>
+          <p class="texto-suave">Selecciona el curso con el que vas a trabajar en el panel, asistencia y evaluaciones.</p>
+        </div>
+        <div class="control-fecha">
+          <label for="selector-curso">Curso activo:</label>
+          <select id="selector-curso"></select>
+        </div>
+      </div>
+
+      <div class="acciones-rapidas">
+        <a href="asistencia.html" class="btn btn-primario">Tomar asistencia</a>
+        <a href="evaluaciones.html" class="btn btn-secundario">Cargar notas</a>
+      </div>
+
+      <div class="grilla-metricas">
+        <article class="metrica">
+          <span class="etiqueta-metrica">Estudiantes en el curso</span>
+          <strong id="metrica-total-alumnos" class="valor-metrica">0</strong>
+        </article>
+        <article class="metrica">
+          <span class="etiqueta-metrica">Presentes hoy</span>
+          <strong id="metrica-presentes" class="valor-metrica">0</strong>
+        </article>
+        <article class="metrica">
+          <span class="etiqueta-metrica">Ausentes hoy</span>
+          <strong id="metrica-ausentes" class="valor-metrica">0</strong>
+        </article>
+        <article class="metrica">
+          <span class="etiqueta-metrica">Promedio del curso</span>
+          <strong id="metrica-promedio" class="valor-metrica">0.00</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="grilla-2" aria-labelledby="titulo-herramientas">
+      <article class="tarjeta">
+        <h2>Crear nuevo curso</h2>
+        <p class="texto-suave">Agrega un curso o división para llevar su propia lista de alumnos, asistencia y notas.</p>
+        <form id="form-nuevo-curso" class="formulario-compacto" novalidate>
+          <div class="campo">
+            <label for="nombre-curso">Nombre del curso *</label>
+            <input type="text" id="nombre-curso" placeholder="Ej.: 4° Año B - Programación" required>
+            <small class="error-texto" id="error-nombre-curso"></small>
+          </div>
+          <button type="submit" class="btn btn-primario">Crear curso</button>
+        </form>
+        <p id="mensaje-curso" class="mensaje-exito" role="status" aria-live="polite"></p>
+      </article>
+
+      <article class="tarjeta">
+        <h2>Agregar estudiante al curso activo</h2>
+        <p class="texto-suave">El estudiante se sumará únicamente al curso seleccionado arriba.</p>
+        <form id="form-nuevo-alumno" class="formulario-compacto" novalidate>
+          <div class="campo">
+            <label for="nombre-alumno">Apellido y Nombre *</label>
+            <input type="text" id="nombre-alumno" placeholder="Ej.: Pérez, Lucas" required>
+            <small class="error-texto" id="error-nombre-alumno"></small>
+          </div>
+          <button type="submit" class="btn btn-primario">Agregar estudiante</button>
+        </form>
+        <p id="mensaje-alumno" class="mensaje-exito" role="status" aria-live="polite"></p>
+        <div class="pie-tarjeta">
+          <button type="button" id="btn-restaurar-ejemplo" class="btn btn-suave">Restaurar cursos de ejemplo</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Herramienta docente de aula · Gestión por curso</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
+
